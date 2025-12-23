@@ -12,8 +12,7 @@ from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
 from langchain_openai import ChatOpenAI
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
-from langchain_classic.retrievers.multi_query import MultiQueryRetriever
-
+from langchain_community.retrievers.multi_query import MultiQueryRetriever
 
 # Load environment variables
 load_dotenv()
@@ -28,8 +27,8 @@ if not os.getenv("OPENAI_API_KEY"):
 
 # Constants
 DOC_PATH = "./data/ITCP.pdf"
-MODEL_NAME = "gpt-4o-mini"  # Fast and cost-effective
-EMBEDDING_MODEL = "text-embedding-3-small"  # OpenAI embedding model
+MODEL_NAME = os.getenv("OPENAI_MODEL_NAME", "gpt-4o-mini")
+EMBEDDING_MODEL = "text-embedding-3-small"
 VECTOR_STORE_NAME = "simple-rag"
 PERSIST_DIRECTORY = "./chroma_db_openai"
 

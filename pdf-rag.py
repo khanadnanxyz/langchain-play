@@ -8,17 +8,19 @@ from langchain_core.prompts import ChatPromptTemplate, PromptTemplate
 from langchain_ollama import ChatOllama
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.runnables import RunnablePassthrough
-from langchain_classic.retrievers import MultiQueryRetriever
+from langchain_classic.retrievers.multi_query import MultiQueryRetriever
 import ollama
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 
 # Constants
 DOC_PATH = "./data/ITCP.pdf"
-# MODEL_NAME = "gemma3:4b"
-MODEL_NAME = "qwen3-next"
-# MODEL_NAME = "llama3.2"
+MODEL_NAME = os.getenv("OLLAMA_MODEL_NAME", "qwen3")
 EMBEDDING_MODEL = "nomic-embed-text"
 VECTOR_STORE_NAME = "simple-rag"
 
